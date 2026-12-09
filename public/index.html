@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador de Cola (FIFO) — Sistema de Turnos</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="alert" aria-live="assertive" title="Haz clic para cerrar">
+    <span id="toast-title" class="toast-title"></span>
+    <span id="toast-detail" class="toast-detail"></span>
+  </div>
+
+  <main class="app-shell">
+    <!-- ZONA 1: Header + Métricas en vivo -->
+    <header class="app-header">
+      <div class="title-bar">
+        <h1>Simulador de Cola (FIFO) — Sistema de Turnos</h1>
+        <span class="fifo-badge">First In, First Out · Node.js REST API · <code>O(1)</code></span>
+      </div>
+
+      <section class="metrics-grid" aria-label="Métricas en vivo de la cola">
+        <article class="metric-card">
+          <div class="metric-label"><span>Tamaño</span><code>size</code></div>
+          <div id="metric-size" class="metric-value">0</div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label"><span>Frente</span><code>front</code></div>
+          <div id="metric-front" class="metric-value metric-value--muted">null</div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label"><span>Final</span><code>rear</code></div>
+          <div id="metric-rear" class="metric-value metric-value--muted">null</div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label"><span>Estado</span><code>isEmpty</code></div>
+          <div id="metric-empty" class="status-pill status-pill--empty">true (Vacía)</div>
+        </article>
+      </section>
+    </header>
+
+    <!-- ZONA 2: Panel de Controles -->
+    <section class="controls-panel" aria-label="Controles de la cola">
+      <div class="input-group">
+        <input
+          id="client-name-input"
+          class="client-input"
+          type="text"
+          maxlength="32"
+          placeholder="Nombre del cliente (opcional)..."
+          aria-label="Nombre del cliente"
+        >
+      </div>
+      <div class="button-group">
+        <button id="btn-enqueue" type="button" class="btn btn--enqueue">
+          Encolar <span class="btn-tag">(Enqueue)</span>
+        </button>
+        <button id="btn-dequeue" type="button" class="btn btn--dequeue">
+          Atender / Desencolar <span class="btn-tag">(Dequeue)</span>
+        </button>
+        <button id="btn-peek" type="button" class="btn btn--peek">
+          Ver Frente <span class="btn-tag">(Peek)</span>
+        </button>
+        <button id="btn-demo" type="button" class="btn btn--demo">
+          Cargar Demo (3 turnos)
+        </button>
+        <button id="btn-clear" type="button" class="btn btn--clear">
+          Vaciar <span class="btn-tag">(Clear)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ZONA 3: Área de Visualización de la Cola -->
+    <section class="queue-stage" aria-label="Visualización de nodos enlazados">
+      <div class="stage-guide">
+        <span class="guide-exit">← Salida (FRONT / Dequeue)</span>
+        <span class="guide-entry">Entrada (REAR / Enqueue) →</span>
+      </div>
+      <div id="queue-track" class="queue-track" aria-live="polite"></div>
+    </section>
+
+    <!-- ZONA 4: Consola de Operaciones -->
+    <section class="log-panel" aria-label="Consola de operaciones">
+      <div class="log-header">
+        <h2>Consola de Operaciones (últimas 6 acciones)</h2>
+        <span class="log-subtitle">Cada operación sobre punteros en el servidor se ejecuta en tiempo constante</span>
+      </div>
+      <ul id="log-list" class="log-list"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
