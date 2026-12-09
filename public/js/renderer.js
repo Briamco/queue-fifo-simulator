@@ -10,24 +10,20 @@ function createConnectorElement() {
 
   const svgNS = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(svgNS, "svg");
-  svg.setAttribute("viewBox", "0 0 34 18");
+  svg.setAttribute("viewBox", "0 0 32 14");
   svg.setAttribute("fill", "none");
 
   const line = document.createElementNS(svgNS, "line");
-  line.setAttribute("x1", "1");
-  line.setAttribute("y1", "9");
-  line.setAttribute("x2", "29");
-  line.setAttribute("y2", "9");
-  line.setAttribute("stroke", "currentColor");
-  line.setAttribute("stroke-width", "2.4");
-  line.setAttribute("stroke-linecap", "round");
+  line.setAttribute("x1", "0");
+  line.setAttribute("y1", "7");
+  line.setAttribute("x2", "25");
+  line.setAttribute("y2", "7");
+  line.setAttribute("stroke", "#30363d");
+  line.setAttribute("stroke-width", "1.75");
 
-  const head = document.createElementNS(svgNS, "polyline");
-  head.setAttribute("points", "23,3 31,9 23,15");
-  head.setAttribute("stroke", "currentColor");
-  head.setAttribute("stroke-width", "2.4");
-  head.setAttribute("stroke-linecap", "round");
-  head.setAttribute("stroke-linejoin", "round");
+  const head = document.createElementNS(svgNS, "polygon");
+  head.setAttribute("points", "24,3 31,7 24,11");
+  head.setAttribute("fill", "currentColor");
 
   svg.appendChild(line);
   svg.appendChild(head);
@@ -40,16 +36,16 @@ export function renderMetrics(elements, state) {
 
   if (state.isEmpty) {
     elements.front.textContent = "null";
-    elements.front.classList.add("metric-value--muted");
+    elements.front.className = "metric-value metric-value--muted";
     elements.rear.textContent = "null";
-    elements.rear.classList.add("metric-value--muted");
+    elements.rear.className = "metric-value metric-value--muted";
     elements.empty.textContent = "true (Vacía)";
     elements.empty.className = "status-pill status-pill--empty";
   } else {
     elements.front.textContent = `${state.front.name} (#${state.front.id})`;
-    elements.front.classList.remove("metric-value--muted");
+    elements.front.className = "metric-value metric-value--front";
     elements.rear.textContent = `${state.rear.name} (#${state.rear.id})`;
-    elements.rear.classList.remove("metric-value--muted");
+    elements.rear.className = "metric-value metric-value--rear";
     elements.empty.textContent = "false (Activa)";
     elements.empty.className = "status-pill status-pill--active";
   }
@@ -70,7 +66,7 @@ export function renderQueue(trackEl, state, enteringIds = new Set()) {
 
     const hint = document.createElement("p");
     hint.className = "empty-hint";
-    hint.textContent = "La cola está vacía. Encola un cliente o usa Cargar Demo para iniciar la simulación.";
+    hint.textContent = "La cola está vacía. Encola un cliente o usa Demo para iniciar la simulación.";
 
     empty.appendChild(pointers);
     empty.appendChild(hint);
@@ -93,7 +89,7 @@ export function renderQueue(trackEl, state, enteringIds = new Set()) {
     if (enteringIds.has(item.id)) {
       wrapper.classList.add("is-entering");
       if (enterDelayIndex > 0) {
-        wrapper.style.animationDelay = `${enterDelayIndex * 70}ms`;
+        wrapper.style.animationDelay = `${enterDelayIndex * 65}ms`;
       }
       enterDelayIndex++;
     }
@@ -104,14 +100,14 @@ export function renderQueue(trackEl, state, enteringIds = new Set()) {
     if (isFront) {
       const frontBadge = document.createElement("span");
       frontBadge.className = "pointer-badge pointer-badge--front";
-      frontBadge.textContent = "FRONT (Salida)";
+      frontBadge.textContent = "FRONT";
       tags.appendChild(frontBadge);
     }
 
     if (isRear) {
       const rearBadge = document.createElement("span");
       rearBadge.className = "pointer-badge pointer-badge--rear";
-      rearBadge.textContent = "REAR (Entrada)";
+      rearBadge.textContent = "REAR";
       tags.appendChild(rearBadge);
     }
 
@@ -124,6 +120,9 @@ export function renderQueue(trackEl, state, enteringIds = new Set()) {
     } else if (isRear) {
       card.classList.add("queue-node-card--rear");
     }
+
+    const body = document.createElement("div");
+    body.className = "node-body";
 
     const meta = document.createElement("div");
     meta.className = "node-meta";
@@ -144,17 +143,19 @@ export function renderQueue(trackEl, state, enteringIds = new Set()) {
     nameHeading.title = item.name;
     nameHeading.textContent = item.name;
 
+    body.appendChild(meta);
+    body.appendChild(nameHeading);
+
     const nextPointer = document.createElement("div");
     nextPointer.className = "node-next-pointer";
     const nextLabel = document.createElement("span");
-    nextLabel.textContent = "next →";
+    nextLabel.textContent = "next";
     const nextTarget = document.createElement("strong");
     nextTarget.textContent = nextItem ? `#${nextItem.id}` : "null";
     nextPointer.appendChild(nextLabel);
     nextPointer.appendChild(nextTarget);
 
-    card.appendChild(meta);
-    card.appendChild(nameHeading);
+    card.appendChild(body);
     card.appendChild(nextPointer);
 
     wrapper.appendChild(tags);
@@ -175,7 +176,7 @@ export function renderLog(listEl, logs) {
   if (logs.length === 0) {
     const emptyRow = document.createElement("li");
     emptyRow.className = "log-entry log-entry--empty";
-    emptyRow.textContent = "Sin operaciones registradas todavía. Usa Encolar o Cargar Demo.";
+    emptyRow.textContent = "Sin operaciones registradas todavía.";
     listEl.appendChild(emptyRow);
     return;
   }
@@ -185,27 +186,27 @@ export function renderLog(listEl, logs) {
     const li = document.createElement("li");
     li.className = "log-entry";
 
-    const timeSpan = document.createElement("span");
-    timeSpan.className = "log-time";
-    timeSpan.textContent = `[${entry.time}]`;
+    const topRow = document.createElement("div");
+    topRow.className = "log-entry-top";
 
     const opSpan = document.createElement("span");
     opSpan.className = `log-op log-op--${entry.operation}`;
     opSpan.textContent = entry.operation;
+
+    const metaSpan = document.createElement("span");
+    metaSpan.className = "log-meta";
+    metaSpan.textContent = `${entry.time} · ${entry.complexity}`;
+
+    topRow.appendChild(opSpan);
+    topRow.appendChild(metaSpan);
 
     const msgSpan = document.createElement("span");
     msgSpan.className = "log-message";
     msgSpan.title = entry.message;
     msgSpan.textContent = entry.message;
 
-    const compSpan = document.createElement("span");
-    compSpan.className = "log-complexity";
-    compSpan.textContent = entry.complexity;
-
-    li.appendChild(timeSpan);
-    li.appendChild(opSpan);
+    li.appendChild(topRow);
     li.appendChild(msgSpan);
-    li.appendChild(compSpan);
     listEl.appendChild(li);
   }
 }

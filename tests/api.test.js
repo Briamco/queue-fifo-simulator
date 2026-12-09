@@ -154,6 +154,8 @@ describe("API REST y servidor HTTP del Simulador de Cola", () => {
     assert.match(htmlRes.headers.get("content-type"), /text\/html/);
     const html = await htmlRes.text();
     assert.ok(html.includes("Simulador de Cola (FIFO) — Sistema de Turnos"));
+    assert.ok(html.includes("<nav"));
+    assert.ok(html.includes("https://github.com/Briamco/queue-fifo-simulator"));
 
     const cssRes = await fetch(`${baseUrl}/styles.css`);
     assert.equal(cssRes.status, 200);

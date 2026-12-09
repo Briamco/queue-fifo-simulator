@@ -42,7 +42,7 @@ src/
 └── structures/            # Queue y Node (implementación clásica con punteros)
 public/                    # frontend (HTML/CSS/JS vanilla)
 tests/                     # tests de la estructura y de la API
-docs/                      # SDD y guion del video
+docs/                      # SDD (especificación de diseño)
 ```
 
 ## Licencia

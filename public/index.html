@@ -12,83 +12,87 @@
     <span id="toast-detail" class="toast-detail"></span>
   </div>
 
-  <main class="app-shell">
-    <!-- ZONA 1: Header + Métricas en vivo -->
-    <header class="app-header">
-      <div class="title-bar">
+  <div class="app-shell">
+    <nav class="top-nav" aria-label="Navegación principal">
+      <div class="nav-brand">
         <h1>Simulador de Cola (FIFO) — Sistema de Turnos</h1>
-        <span class="fifo-badge">First In, First Out · Node.js REST API · <code>O(1)</code></span>
       </div>
-
-      <section class="metrics-grid" aria-label="Métricas en vivo de la cola">
-        <article class="metric-card">
-          <div class="metric-label"><span>Tamaño</span><code>size</code></div>
-          <div id="metric-size" class="metric-value">0</div>
-        </article>
-        <article class="metric-card">
-          <div class="metric-label"><span>Frente</span><code>front</code></div>
-          <div id="metric-front" class="metric-value metric-value--muted">null</div>
-        </article>
-        <article class="metric-card">
-          <div class="metric-label"><span>Final</span><code>rear</code></div>
-          <div id="metric-rear" class="metric-value metric-value--muted">null</div>
-        </article>
-        <article class="metric-card">
-          <div class="metric-label"><span>Estado</span><code>isEmpty</code></div>
-          <div id="metric-empty" class="status-pill status-pill--empty">true (Vacía)</div>
-        </article>
-      </section>
-    </header>
-
-    <!-- ZONA 2: Panel de Controles -->
-    <section class="controls-panel" aria-label="Controles de la cola">
-      <div class="input-group">
-        <input
-          id="client-name-input"
-          class="client-input"
-          type="text"
-          maxlength="32"
-          placeholder="Nombre del cliente (opcional)..."
-          aria-label="Nombre del cliente"
+      <div class="nav-meta">
+        <span class="nav-spec">REST API · O(1)</span>
+        <a
+          class="repo-link"
+          href="https://github.com/Briamco/queue-fifo-simulator"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Abrir repositorio en GitHub: Briamco/queue-fifo-simulator"
         >
+          <svg class="repo-icon" viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+          </svg>
+          <span>github.com/Briamco/queue-fifo-simulator</span>
+        </a>
       </div>
-      <div class="button-group">
-        <button id="btn-enqueue" type="button" class="btn btn--enqueue">
-          Encolar <span class="btn-tag">(Enqueue)</span>
-        </button>
-        <button id="btn-dequeue" type="button" class="btn btn--dequeue">
-          Atender / Desencolar <span class="btn-tag">(Dequeue)</span>
-        </button>
-        <button id="btn-peek" type="button" class="btn btn--peek">
-          Ver Frente <span class="btn-tag">(Peek)</span>
-        </button>
-        <button id="btn-demo" type="button" class="btn btn--demo">
-          Cargar Demo (3 turnos)
-        </button>
-        <button id="btn-clear" type="button" class="btn btn--clear">
-          Vaciar <span class="btn-tag">(Clear)</span>
-        </button>
-      </div>
-    </section>
+    </nav>
 
-    <!-- ZONA 3: Área de Visualización de la Cola -->
-    <section class="queue-stage" aria-label="Visualización de nodos enlazados">
-      <div class="stage-guide">
-        <span class="guide-exit">← Salida (FRONT / Dequeue)</span>
-        <span class="guide-entry">Entrada (REAR / Enqueue) →</span>
-      </div>
-      <div id="queue-track" class="queue-track" aria-live="polite"></div>
-    </section>
+    <div class="workbench">
+      <main class="workbench-main">
+        <section class="controls-panel" aria-label="Controles de la cola">
+          <div class="input-group">
+            <input
+              id="client-name-input"
+              class="client-input"
+              type="text"
+              maxlength="32"
+              placeholder="Nombre del cliente..."
+              aria-label="Nombre del cliente"
+            >
+            <button id="btn-enqueue" type="button" class="btn btn--primary">Encolar</button>
+          </div>
+          <div class="button-group">
+            <button id="btn-dequeue" type="button" class="btn btn--secondary">Desencolar</button>
+            <button id="btn-peek" type="button" class="btn btn--secondary">Ver frente</button>
+            <button id="btn-demo" type="button" class="btn btn--muted" title="Insertar 3 turnos de demostración">Demo</button>
+            <button id="btn-clear" type="button" class="btn btn--danger">Vaciar</button>
+          </div>
+        </section>
 
-    <!-- ZONA 4: Consola de Operaciones -->
-    <section class="log-panel" aria-label="Consola de operaciones">
-      <div class="log-header">
-        <h2>Consola de Operaciones (últimas 6 acciones)</h2>
-        <span class="log-subtitle">Cada operación sobre punteros en el servidor se ejecuta en tiempo constante</span>
-      </div>
-      <ul id="log-list" class="log-list"></ul>
-    </section>
-  </main>
+        <section class="queue-stage" aria-label="Visualización de nodos enlazados">
+          <div class="stage-guide">
+            <span class="stage-title">Lista enlazada (front → rear)</span>
+            <span class="stage-directions">Salida por izquierda · Entrada por derecha</span>
+          </div>
+          <div id="queue-track" class="queue-track" aria-live="polite"></div>
+        </section>
+
+        <section class="metrics-strip" aria-label="Métricas en vivo de la cola">
+          <div class="metric-cell">
+            <span class="metric-key">size</span>
+            <span id="metric-size" class="metric-value">0</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-key">front</span>
+            <span id="metric-front" class="metric-value metric-value--muted">null</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-key">rear</span>
+            <span id="metric-rear" class="metric-value metric-value--muted">null</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-key">isEmpty</span>
+            <span id="metric-empty" class="status-pill status-pill--empty">true (Vacía)</span>
+          </div>
+        </section>
+      </main>
+
+      <aside class="log-panel" aria-label="Consola de operaciones">
+        <div class="log-header">
+          <h2>Consola de operaciones</h2>
+          <span class="log-subtitle">últimas 6</span>
+        </div>
+        <ul id="log-list" class="log-list"></ul>
+      </aside>
+    </div>
+  </div>
 
   <script type="module" src="/js/main.js"></script>
 </body>
